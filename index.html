@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drink Finder</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="#top" class="logo">Drink Finder</a>
+    <ul>
+      <li><a href="#today">Today's pick</a></li>
+      <li><a href="#menu">Drinks</a></li>
+      <li><a href="#guide">Guide</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <button id="theme-btn" type="button">Dark mode</button>
+  </nav>
+
+  <header id="top" class="hero">
+    <h1>Find your next drink</h1>
+    <p>Search by name, read the recipe and build a group of up to seven favourites.</p>
+    <form id="search-form">
+      <input
+        type="search"
+        id="search-input"
+        placeholder="Search a drink, e.g. margarita"
+        aria-label="Drink name">
+      <button type="submit" class="primary">Search</button>
+    </form>
+  </header>
+
+  <section id="today" class="today">
+    <img id="today-img" alt="">
+    <div>
+      <h2 id="today-name">Picking a drink...</h2>
+      <p id="today-info"></p>
+      <div class="actions">
+        <button type="button" id="today-details">Details</button>
+        <button type="button" id="today-next">Show another</button>
+      </div>
+    </div>
+  </section>
+
+  <main id="menu">
+    <section>
+      <div class="toolbar">
+        <h2 id="result-title">Popular drinks</h2>
+        <label>
+          Type
+          <select id="type-filter">
+            <option value="all">All</option>
+            <option value="Alcoholic">Alcoholic</option>
+            <option value="Non alcoholic">Non alcoholic</option>
+          </select>
+        </label>
+        <label>
+          Sort
+          <select id="sort-select">
+            <option value="default">Default</option>
+            <option value="az">Name A to Z</option>
+            <option value="za">Name Z to A</option>
+          </select>
+        </label>
+      </div>
+      <p id="message" role="status"></p>
+      <div id="drinks"></div>
+    </section>
+
+    <aside>
+      <h2>Your group <span id="count">0</span></h2>
+      <p class="hint" id="hint">Add up to 7 drinks.</p>
+      <div class="meter"><div id="meter-fill"></div></div>
+      <ol id="group"></ol>
+      <dl class="stats">
+        <dt>Alcoholic</dt>
+        <dd id="alcoholic-count">0</dd>
+        <dt>Non alcoholic</dt>
+        <dd id="soft-count">0</dd>
+      </dl>
+      <button type="button" id="clear-btn">Clear group</button>
+    </aside>
+  </main>
+
+  <section id="guide" class="info-section">
+    <h2>Glass guide</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Glass</th>
+          <th>Best for</th>
+          <th>Why</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Highball</td>
+          <td>Long mixed drinks</td>
+          <td>Tall shape leaves room for ice and soda.</td>
+        </tr>
+        <tr>
+          <td>Cocktail glass</td>
+          <td>Chilled drinks without ice</td>
+          <td>The stem keeps your hand away from the drink.</td>
+        </tr>
+        <tr>
+          <td>Old-fashioned</td>
+          <td>Short, strong drinks</td>
+          <td>Wide base suits a large ice cube.</td>
+        </tr>
+        <tr>
+          <td>Collins</td>
+          <td>Fizzy drinks</td>
+          <td>Narrow mouth holds the bubbles longer.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="faq" class="info-section">
+    <h2>Questions</h2>
+    <details>
+      <summary>How many drinks can I add?</summary>
+      <p>A group holds seven drinks. Remove one to add another.</p>
+    </details>
+    <details>
+      <summary>Is my group saved?</summary>
+      <p>Yes, it stays in this browser after you reload the page.</p>
+    </details>
+    <details>
+      <summary>Where does the data come from?</summary>
+      <p>All drink information comes from TheCocktailDB.</p>
+    </details>
+  </section>
+
+  <footer>
+    <p>Drink Finder, a web project using TheCocktailDB API.</p>
+    <p>Please drink responsibly.</p>
+  </footer>
+
+  <dialog id="modal">
+    <div id="modal-body"></div>
+    <button type="button" class="primary" id="close">Close</button>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
